@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"
+             version="2.2">
+
+    <persistence-unit name="CustomerPU">
+        <description>Customer Management System Persistence Unit</description>
+
+<!--        &lt;!&ndash; List entities that Hibernate should manage &ndash;&gt;-->
+        <class>com.customerapp.entity.Customer</class>
+        <class>com.customerapp.entity.Order</class>
+
+        <properties>
+            <!-- JDBC Connection Details -->
+            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/customer_db?serverTimezone=UTC"/>
+            <property name="javax.persistence.jdbc.user" value="root"/>
+            <property name="javax.persistence.jdbc.password" value="root"/>
+
+            <!-- Hibernate Dialect for MySQL 8.0 -->
+            <!-- This tells Hibernate how to generate MySQL-specific SQL -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
+
+            <!-- DDL Generation (auto creates tables) -->
+            <!-- Options: create, create-drop, update, validate, none -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <!-- Display SQL statements -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Connection Pooling -->
+            <property name="hibernate.connection.pool_size" value="10"/>
+        </properties>
+    </persistence-unit>
+</persistence>
